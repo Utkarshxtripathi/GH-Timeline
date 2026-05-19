@@ -1,0 +1,32 @@
+{
+  "name": "gh-timeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "install:workspace": "corepack pnpm install",
+    "postinstall": "corepack pnpm --filter @gh-timeline/shared build",
+    "dev": "corepack pnpm --parallel --filter @gh-timeline/web --filter @gh-timeline/api dev",
+    "build": "corepack pnpm --filter @gh-timeline/shared --filter @gh-timeline/web --filter @gh-timeline/api --workspace-concurrency=1 run build",
+    "lint": "corepack pnpm --filter @gh-timeline/shared --filter @gh-timeline/web --filter @gh-timeline/api --workspace-concurrency=1 run lint",
+    "test": "corepack pnpm --filter @gh-timeline/shared --filter @gh-timeline/web --filter @gh-timeline/api --workspace-concurrency=1 run test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml,css}\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.15.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.16.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["@nestjs/core", "esbuild"]
+  }
+}

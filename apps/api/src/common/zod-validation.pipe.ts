@@ -1,0 +1,14 @@
+import { BadRequestException, type PipeTransform } from "@nestjs/common";
+import type { ZodSchema } from "zod";
+
+export class ZodValidationPipe implements PipeTransform {
+  constructor(private readonly schema: ZodSchema) {}
+
+  transform(value: unknown) {
+    const parsed = this.schema.safeParse(value);
+    if (!parsed.success) {
+      throw new BadRequestException(parsed.error.issues[0]?.message ?? "Invalid request payload.");
+    }
+    return parsed.data;
+  }
+}

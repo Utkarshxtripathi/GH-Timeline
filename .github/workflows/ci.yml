@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: gh_timeline
+          POSTGRES_PASSWORD: gh_timeline_password
+          POSTGRES_DB: gh_timeline
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gh_timeline"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://gh_timeline:gh_timeline_password@localhost:5432/gh_timeline?schema=public
+      REDIS_URL: redis://localhost:6379
+      NODE_ENV: test
+      API_PORT: 4000
+      API_BASE_URL: http://localhost:4000
+      WEB_APP_URL: http://localhost:5173
+      CORS_ORIGINS: http://localhost:5173
+      CLERK_SECRET_KEY: test_clerk_secret
+      CLERK_WEBHOOK_SECRET: test_clerk_webhook
+      RESEND_API_KEY: test_resend_key
+      RESEND_FROM_EMAIL: test@example.com
+      GITHUB_TOKEN: test_github_token
+      GITHUB_API_BASE_URL: https://api.github.com
+      INNGEST_APP_ID: gh-timeline
+      INNGEST_EVENT_KEY: test_inngest_event_key
+      INNGEST_SIGNING_KEY: test_inngest_signing_key
+      SENTRY_DSN: https://example@sentry.io/123
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm --filter @gh-timeline/api exec prisma generate
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        run: pnpm test

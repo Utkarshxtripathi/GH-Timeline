@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+.next/
+.turbo/
+coverage/
+
+# Tooling caches
+.vite/
+*.tsbuildinfo
+
+# Logs and local diagnostics
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.codex-logs/
+
+# Test artifacts
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Local databases and caches
+*.db
+*.sqlite
+*.sqlite3
+postgres-data/
+redis-data/
+
+# Internal planning documents
+*.docx
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.cursor/

@@ -1,0 +1,8 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "pnpm install && pnpm --filter @gh-timeline/api build"
+
+[deploy]
+startCommand = "pnpm --filter @gh-timeline/api start"
+healthcheckPath = "/health"
+restartPolicyType = "ON_FAILURE"
